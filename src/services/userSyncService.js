@@ -77,6 +77,7 @@ async function resolveFirebaseConfig() {
     firebaseConfigPromise = (async () => {
       if (typeof fetch !== 'function') return null;
       const candidates = [
+        '/firebase-config.json',
         new URL('../../firebase-config.json', import.meta.url).href,
         './firebase-config.json',
         '/__/firebase/init.json'
@@ -121,7 +122,10 @@ async function getFirebaseContext() {
       const auth = authMod.getAuth(app);
       const db = fsMod.getFirestore(app);
       // Complete any pending Google redirect sign-in if popup fell back to redirect
-      await authMod.getRedirectResult(auth).catch(() => null);
+      const redirectCred = await authMod.getRedirectResult(auth).catch(() => null);
+      if (redirectCred && redirectCred.user) {
+        await ensureGoogleUserDoc(db, fsMod, redirectCred.user);
+      }
       return { app, auth, db, authMod, fsMod };
     })().catch(() => {
       firebaseCtxPromise = null;
@@ -635,6 +639,26 @@ export async function fetchUserDashboardData(authUser = null) {
   }
 }
 
+async function ensureGoogleUserDoc(db, fsMod, user) {
+  const cleanEmail = (user && user.email ? user.email : '').trim().toLowerCase();
+  if (!cleanEmail) return;
+
+  const emailDocRef = fsMod.doc(db, 'users', cleanEmail);
+  const existing = await fsMod.getDoc(emailDocRef).catch(() => null);
+  if (!existing || !existing.exists()) {
+    await fsMod.setDoc(
+      emailDocRef,
+      {
+        name: sanitizeText(user.displayName || 'Google User'),
+        email: cleanEmail,
+        profilePic: sanitizeImageUrl(user.photoURL || '') || null,
+        created_at: new Date().toISOString()
+      },
+      { merge: true }
+    ).catch(() => {});
+  }
+}
+
 /**
  * Sign in with Google (matching GOT-App's Google Sign-In flow).
  */
@@ -658,30 +682,18 @@ export async function loginWithGoogle() {
         (popupErr.code === 'auth/popup-blocked' ||
           popupErr.code === 'auth/operation-not-supported-in-this-environment')
       ) {
+        try {
+          sessionStorage.setItem('cursus_google_redirect', '1');
+        } catch {
+          // Ignore storage restrictions
+        }
         await ctx.authMod.signInWithRedirect(ctx.auth, provider);
         return null;
       }
       throw popupErr;
     }
     const user = cred.user;
-    const cleanEmail = (user.email || '').trim().toLowerCase();
-
-    if (cleanEmail) {
-      const emailDocRef = ctx.fsMod.doc(ctx.db, 'users', cleanEmail);
-      const existing = await ctx.fsMod.getDoc(emailDocRef).catch(() => null);
-      if (!existing || !existing.exists()) {
-        await ctx.fsMod.setDoc(
-          emailDocRef,
-          {
-            name: sanitizeText(user.displayName || 'Google User'),
-            email: cleanEmail,
-            profilePic: sanitizeImageUrl(user.photoURL || '') || null,
-            created_at: new Date().toISOString()
-          },
-          { merge: true }
-        ).catch(() => {});
-      }
-    }
+    await ensureGoogleUserDoc(ctx.db, ctx.fsMod, user);
 
     return {
       uid: user.uid,

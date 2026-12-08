@@ -489,8 +489,16 @@ if (nextTarget) {
 }
 
 onAuthStateChange((user) => {
-  if (user && nextTarget) {
-    window.location.replace(nextTarget);
+  if (!user) return;
+  let fromRedirect = false;
+  try {
+    fromRedirect = sessionStorage.getItem('cursus_google_redirect') === '1';
+    if (fromRedirect) sessionStorage.removeItem('cursus_google_redirect');
+  } catch {
+    // Ignore storage restrictions
+  }
+  if (nextTarget || fromRedirect) {
+    window.location.replace(nextTarget || 'you.html');
   }
 });
 </script>
