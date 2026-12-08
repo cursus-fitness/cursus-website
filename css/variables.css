@@ -1,0 +1,33 @@
+:root {
+  /* Colors */
+  --bg: #000;
+  --panel: #0a0b07;
+  --panel-glass: rgba(10, 11, 7, 0.78);
+  --line: #23271a;
+  --ink: #f1f4e6;
+  --mute: #929880;
+  --copy: #bcc3a9;
+  --lime: #ccff00;
+  --lime-hover: #dcff4d;
+  --lime-soft: rgba(204, 255, 0, 0.14);
+  --on-lime: #0a0c00;
+  --bad: #ff6b5e;
+
+  /* Typography */
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Spacing & Radii */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 32px;
+  --space-xl: clamp(56px, 8vw, 104px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  color-scheme: dark;
+}

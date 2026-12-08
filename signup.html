@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CURSUS — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .wrap { max-width: 1440px; }
+    .nav-r { display: flex; align-items: center; gap: 14px; font: 500 13px var(--mono); color: var(--mute); }
+
+    /* Full-bleed hero/signup section */
+    .signup-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: clamp(560px, calc(100vh - 72px), 860px);
+      padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 32px);
+      background-color: #070809;
+      background-image: url('assets/images/showcase/signupbanner.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow-x: clip;
+    }
+    .signup-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(7, 8, 9, 0.72) 0%, rgba(7, 8, 9, 0.45) 50%, rgba(7, 8, 9, 0.88) 100%),
+        radial-gradient(circle at center, rgba(7, 8, 9, 0.22) 0%, rgba(7, 8, 9, 0.72) 100%);
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Auth card */
+    .auth {
+      width: 100%;
+      background: rgba(14, 17, 20, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .auth h1 { font: 900 clamp(2.7rem, 5.2vw, 3.7rem)/0.9 var(--display); text-transform: uppercase; text-align: center; margin: 0; text-wrap: balance; }
+    .auth h1 span { color: var(--lime); }
+    .auth .sub { text-align: center; margin: 0; font-size: 0.98rem; }
+    .switch { text-align: center; color: var(--mute); margin: 0; font-size: 0.95rem; }
+    .link { appearance: none; background: none; border: 0; padding: 0; color: var(--lime); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .link:hover { color: #e4ff6b; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .sbtn { appearance: none; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: #000; font-weight: 700; cursor: pointer; transition: border-color 0.15s; }
+    .sbtn:hover { border-color: var(--lime); }
+    .sbtn i { position: absolute; left: 14px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #3a4025; display: grid; place-items: center; font: 700 12px var(--mono); font-style: normal; color: var(--lime); }
+    .note { font: 500 12.5px/1.5 var(--mono); color: var(--mute); text-align: center; margin: 0; min-height: 1.5em; }
+    .note.warn { color: var(--lime); }
+    .terms { font-size: 12.5px; color: var(--mute); text-align: center; margin: 0; }
+    .terms a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .terms a:hover { color: var(--lime); }
+    .pw { position: relative; }
+    .pw input { padding-right: 4.6rem; }
+    .pw button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); appearance: none; border: 0; background: transparent; font: 600 12px var(--mono); color: var(--mute); cursor: pointer; padding: 0.4rem 0.5rem; }
+    .pw button:hover { color: var(--lime); }
+    .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+    .meter i { height: 4px; border-radius: 2px; background: #1a1e10; }
+    .meter i.on { background: var(--lime); }
+    .meter-t { font: 500 11px var(--mono); color: var(--mute); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .back { align-self: center; font: 500 13px var(--mono); }
+    .done { text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .done .badge { width: 72px; height: 72px; border-radius: 50%; background: var(--lime); color: var(--on-lime); display: grid; place-items: center; }
+    .done .badge svg { width: 36px; height: 36px; }
+    .done .picked { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .done .picked span { font: 600 12px var(--mono); border: 1px solid #3a4025; border-radius: 999px; padding: 0.3rem 0.8rem; color: var(--lime); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .sbtn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="CURSUS home">
+      <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+      <b>CURSUS</b>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="you.html">You</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <div class="nav-r">
+      <span id="navHint">Already a member?</span>
+      <button class="btn btn-line btn-sm" id="navBtn" type="button">Log in</button>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="signup-hero">
+  <div class="stage">
+    <section class="auth" aria-labelledby="ttl">
+      <h1 id="ttl">Start your <span>course.</span></h1>
+      <p class="sub" id="sub">Track every walk, run, ride and swim. Pace, distance, route, elevation and duration. Free to join.</p>
+      <p class="switch" id="switchLine"><span id="swText">Already a member?</span> <button class="link" id="swBtn" type="button">Log in</button></p>
+
+      <div id="stChoose" class="stack">
+        <button class="sbtn" type="button" data-social="Google"><i>G</i>Continue with Google</button>
+        <button class="btn btn-lime" id="emailBtn" type="button" style="width:100%;border-radius:12px;padding:.95rem 1rem">Sign up with email</button>
+        <p class="note" id="note" role="status"></p>
+      </div>
+
+      <form id="stEmail" class="stack" hidden novalidate>
+        <div class="field" id="fName"><label for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="Your name"><span class="err" id="errName"></span></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><span class="err" id="errEmail"></span></div>
+        <div class="field">
+          <label for="pass">Password</label>
+          <div class="pw"><input id="pass" name="pass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" id="showPw" aria-label="Show password">Show</button></div>
+          <span class="err" id="errPass"></span>
+          <div id="meterBox"><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="meter-t" id="meterT">Use 8+ characters with a number.</span></div>
+        </div>
+        <fieldset class="fieldset" id="fActs"><legend class="lbl" style="padding:0;margin-bottom:8px">What will you track?</legend>
+          <div class="chips" id="acts">
+            <button type="button" class="chip" aria-pressed="true" data-a="Walk">Walk</button>
+            <button type="button" class="chip" aria-pressed="true" data-a="Run">Run</button>
+            <button type="button" class="chip" aria-pressed="false" data-a="Cycle">Cycle</button>
+            <button type="button" class="chip" aria-pressed="false" data-a="Swim">Swim</button>
+          </div>
+        </fieldset>
+        <div class="row-between" id="fUnits"><span class="lbl">Units</span><div class="seg" role="group" aria-label="Units" id="units"><button type="button" data-u="km" aria-pressed="true">KM</button><button type="button" data-u="mi" aria-pressed="false">MI</button></div></div>
+        <div class="row-between" id="fForgot" hidden><span></span><button class="link" type="button" id="forgot" style="font-size:13px">Forgot password?</button></div>
+        <button class="btn btn-lime" id="submit" type="submit" style="width:100%;border-radius:12px;padding:.95rem 1rem">Create account</button>
+        <p class="note" id="note2" role="status"></p>
+        <button class="link back" type="button" id="back">Back to all options</button>
+      </form>
+
+      <div id="stDone" class="done" hidden>
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="doneT" style="font:900 2.4rem/.95 var(--display);text-transform:uppercase;margin:0"></h2>
+        <p class="sub" id="doneS"></p>
+        <div class="picked" id="picked"></div>
+        <p class="note" id="doneNote">Your session is synced and ready.</p>
+        <a class="btn btn-lime" href="you.html">Go to You</a>
+        <button class="btn btn-line" id="again" type="button">Start over</button>
+      </div>
+
+      <p class="terms" id="terms">By continuing, you agree to the <a href="legal.html#terms">Terms of Service</a> and <a href="legal.html#privacy">Privacy Policy</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="CURSUS home">
+          <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+          <b>CURSUS</b>
+        </a>
+        <p class="foot-tagline">Walk, run, cycle, swim. Every session, route, split, and elevation gain laid out at a glance.</p>
+        <a class="btn-clean" href="index.html#get-app" style="padding:0.5rem 1.15rem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8a1 1 0 0 1 1.5-.86l13.2 8.2a1 1 0 0 1 0 1.72L6.5 21.06A1 1 0 0 1 5 20.2V3.8Z" fill="#000"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+
+      <div class="foot-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="you.html">You</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="help.html">Help</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Legal &amp; Compliance</h3>
+        <ul>
+          <li><a href="legal.html#privacy">Privacy Policy</a></li>
+          <li><a href="legal.html#terms">Terms &amp; User Media Policy</a></li>
+          <li><a href="legal.html#health">Health &amp; Fitness Disclaimer</a></li>
+          <li><a href="legal.html#cookies">Cookie Policy</a></li>
+          <li><a href="legal.html#deletion">Data Deletion Request</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Contact &amp; Socials</h3>
+        <ul>
+          <li><a href="help.html">Help Center</a></li>
+          <li><a href="mailto:cursusdev01@gmail.com">cursusdev01@gmail.com</a></li>
+        </ul>
+        <div class="foot-social" aria-label="Social links">
+          <a href="help.html" aria-label="CURSUS on Instagram"><img src="assets/icons/social-instagram.svg" alt="" width="16" height="16"></a>
+          <a href="help.html" aria-label="CURSUS on X"><img src="assets/icons/social-x.svg" alt="" width="16" height="16"></a>
+          <a href="help.html" aria-label="CURSUS on YouTube"><img src="assets/icons/social-youtube.svg" alt="" width="16" height="16"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 CURSUS. Track the course.</p>
+      <p>Built for walks, runs, rides &amp; swims.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script type="module">
+import {
+  onAuthStateChange,
+  loginWithGoogle,
+  loginWithEmail,
+  registerWithEmail,
+  logoutUser
+} from './src/services/userSyncService.js';
+
+const ALLOWED_NEXT = ['index.html', 'you.html', 'help.html', 'legal.html'];
+const params = new URLSearchParams(window.location.search);
+const requestedNext = params.get('next');
+const nextTarget = ALLOWED_NEXT.includes(requestedNext) ? requestedNext : null;
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) { $$('.dotm').forEach((n) => { n.style.display = 'none'; }); }
+
+let mode = 'signup';
+const el = {
+  choose: $('#stChoose'),
+  email: $('#stEmail'),
+  done: $('#stDone'),
+  name: $('#name'),
+  mail: $('#email'),
+  pass: $('#pass'),
+  submit: $('#submit')
+};
+
+function show(which) {
+  el.choose.hidden = which !== 'choose';
+  el.email.hidden = which !== 'email';
+  el.done.hidden = which !== 'done';
+  $('#terms').hidden = which === 'done';
+  $('#switchLine').hidden = which === 'done';
+}
+
+function setMode(m, openEmailStep = false) {
+  mode = m;
+  const su = m === 'signup';
+  $('#ttl').innerHTML = su ? 'Start your <span>course.</span>' : 'Welcome <span>back.</span>';
+  $('#sub').textContent = su
+    ? 'Track every walk, run, ride and swim. Pace, distance, route, elevation and duration. Free to join.'
+    : 'Log in to pick up your last session, your routes and your weekly goal.';
+  $('#swText').textContent = su ? 'Already a member?' : 'New to Cursus?';
+  $('#swBtn').textContent = su ? 'Log in' : 'Sign up';
+  $('#navHint').textContent = su ? 'Already a member?' : 'New to Cursus?';
+  $('#navBtn').textContent = su ? 'Log in' : 'Sign up';
+  $('#emailBtn').textContent = su ? 'Sign up with email' : 'Log in with email';
+  el.submit.textContent = su ? 'Create account' : 'Log in';
+  el.pass.autocomplete = su ? 'new-password' : 'current-password';
+  el.pass.placeholder = su ? 'At least 8 characters' : 'Your password';
+  $('#fName').hidden = !su;
+  $('#meterBox').hidden = !su;
+  $('#fActs').hidden = !su;
+  $('#fUnits').hidden = !su;
+  $('#fForgot').hidden = su;
+  clearErrors();
+  $('#note').textContent = '';
+  $('#note').className = 'note';
+  $('#note2').textContent = '';
+  show(openEmailStep ? 'email' : 'choose');
+}
+
+function toggleMode() {
+  setMode(mode === 'signup' ? 'login' : 'signup');
+}
+$('#swBtn').addEventListener('click', toggleMode);
+$('#navBtn').addEventListener('click', toggleMode);
+
+$$('[data-social]').forEach((b) => {
+  b.addEventListener('click', async () => {
+    const n = $('#note');
+    if (b.dataset.social === 'Google') {
+      n.className = 'note';
+      n.textContent = 'Connecting to Google...';
+      b.disabled = true;
+      try {
+        const res = await loginWithGoogle();
+        if (res) {
+          window.location.replace(nextTarget || 'you.html');
+        }
+      } catch (err) {
+        n.className = 'note warn';
+        n.textContent = err && err.message ? err.message : 'Google sign-in failed. Please try again.';
+      } finally {
+        b.disabled = false;
+      }
+      return;
+    }
+    n.className = 'note warn';
+    n.textContent = b.dataset.social + ' sign-in is not connected yet. Use Google or email to continue.';
+  });
+});
+
+$('#emailBtn').addEventListener('click', () => {
+  show('email');
+  (mode === 'signup' ? el.name : el.mail).focus();
+});
+
+$('#back').addEventListener('click', () => {
+  clearErrors();
+  show('choose');
+});
+
+$('#forgot').addEventListener('click', () => {
+  const n = $('#note2');
+  n.className = 'note warn';
+  n.textContent = 'Contact support or use your account email to reset access.';
+});
+
+$('#showPw').addEventListener('click', function () {
+  const h = el.pass.type === 'password';
+  el.pass.type = h ? 'text' : 'password';
+  this.textContent = h ? 'Hide' : 'Show';
+  this.setAttribute('aria-label', h ? 'Hide password' : 'Show password');
+});
+
+$$('#acts .chip').forEach((c) => {
+  c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+  });
+});
+
+$$('#units button').forEach((b) => {
+  b.addEventListener('click', () => {
+    $$('#units button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
+});
+
+function strength(p) {
+  let s = 0;
+  if (p.length >= 8) s++;
+  if (p.length >= 12) s++;
+  if (/[0-9]/.test(p)) s++;
+  if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+  if (/[^A-Za-z0-9]/.test(p)) s++;
+  return Math.min(4, p.length < 8 ? Math.min(s, 1) : s);
+}
+
+el.pass.addEventListener('input', () => {
+  const s = strength(el.pass.value);
+  const segs = $$('.meter i');
+  segs.forEach((i, k) => { i.className = k < s ? 'on' : ''; });
+  $('#meterT').textContent = el.pass.value
+    ? ['Too short', 'Weak', 'Okay', 'Good', 'Strong'][s]
+    : 'Use 8+ characters with a number.';
+});
+
+function setErr(input, id, msg) {
+  const e = $(id);
+  e.textContent = msg;
+  if (msg) {
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', id.slice(1));
+  } else {
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  }
+  return !msg;
+}
+
+function clearErrors() {
+  setErr(el.name, '#errName', '');
+  setErr(el.mail, '#errEmail', '');
+  setErr(el.pass, '#errPass', '');
+}
+
+el.email.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const su = mode === 'signup';
+  let ok = true;
+  const name = el.name.value.trim();
+  const mail = el.mail.value.trim();
+  const pw = el.pass.value;
+
+  if (su) ok = setErr(el.name, '#errName', name.length < 2 ? 'Enter your name.' : '') && ok;
+  else setErr(el.name, '#errName', '');
+
+  ok = setErr(el.mail, '#errEmail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? '' : 'Enter a valid email address.') && ok;
+  ok = setErr(
+    el.pass,
+    '#errPass',
+    su
+      ? (pw.length < 8 ? 'Use at least 8 characters.' : (/[0-9]/.test(pw) ? '' : 'Add at least one number.'))
+      : (pw ? '' : 'Enter your password.')
+  ) && ok;
+
+  if (!ok) {
+    const first = el.email.querySelector('[aria-invalid="true"]');
+    if (first) first.focus();
+    return;
+  }
+
+  $('#note2').textContent = '';
+  el.submit.disabled = true;
+  el.submit.textContent = su ? 'Creating account...' : 'Logging in...';
+
+  try {
+    if (su) {
+      const acts = $$('#acts .chip')
+        .filter((c) => c.getAttribute('aria-pressed') === 'true')
+        .map((c) => c.dataset.a);
+      const u = $$('#units button')
+        .filter((b) => b.getAttribute('aria-pressed') === 'true')[0].dataset.u.toUpperCase();
+
+      await registerWithEmail({ name, email: mail, password: pw, preferredActivities: acts, units: u });
+      $('#doneT').textContent = 'Welcome, ' + name.split(' ')[0] + '.';
+      $('#doneS').textContent = 'Your account is ready. Head to your You dashboard to view your synced stats.';
+      const p = $('#picked');
+      p.replaceChildren();
+      acts.concat([u]).forEach((t) => {
+        const s = document.createElement('span');
+        s.textContent = t;
+        p.appendChild(s);
+      });
+    } else {
+      await loginWithEmail(mail, pw);
+      window.location.replace(nextTarget || 'you.html');
+      return;
+    }
+    show('done');
+  } catch (err) {
+    const n = $('#note2');
+    n.className = 'note warn';
+    n.textContent = err && err.message ? err.message : 'Unable to complete sign-in. Please try again.';
+  } finally {
+    el.submit.disabled = false;
+    el.submit.textContent = su ? 'Create account' : 'Log in';
+  }
+});
+
+$('#again').addEventListener('click', async () => {
+  await logoutUser();
+  el.email.reset();
+  $$('.meter i').forEach((i) => { i.className = ''; });
+  $('#meterT').textContent = 'Use 8+ characters with a number.';
+  el.pass.type = 'password';
+  $('#showPw').textContent = 'Show';
+  setMode('signup');
+});
+
+const initialMode = params.get('mode');
+setMode(initialMode === 'login' ? 'login' : 'signup', initialMode === 'login');
+if (nextTarget) {
+  const doneLink = document.querySelector('#stDone a.btn-lime');
+  if (doneLink) {
+    doneLink.href = nextTarget;
+    doneLink.textContent = nextTarget === 'index.html' ? 'Continue to Home' : 'Go to You';
+  }
+}
+
+onAuthStateChange((user) => {
+  if (user && nextTarget) {
+    window.location.replace(nextTarget);
+  }
+});
+</script>
+
+</body>
+</html>

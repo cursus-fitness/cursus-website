@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" rx="12" fill="#050603"/>
+  <g font-family="monospace" font-size="11" text-anchor="middle">
+    <rect x="24" y="34" width="46" height="152" rx="8" fill="#0a0b07" stroke="#23271a"/>
+    <text x="47" y="56" fill="#929880">MON</text>
+    <rect x="33" y="88" width="28" height="86" rx="4" fill="#2b3217"/>
+    <rect x="76" y="34" width="46" height="152" rx="8" fill="#0a0b07" stroke="#23271a"/>
+    <text x="99" y="56" fill="#929880">TUE</text>
+    <rect x="85" y="158" width="28" height="16" rx="4" fill="#1a1e10"/>
+    <rect x="128" y="34" width="46" height="152" rx="8" fill="#0a0b07" stroke="#23271a"/>
+    <text x="151" y="56" fill="#929880">WED</text>
+    <rect x="137" y="72" width="28" height="102" rx="4" fill="#ccff00"/>
+    <rect x="180" y="34" width="46" height="152" rx="8" fill="#0a0b07" stroke="#23271a"/>
+    <text x="203" y="56" fill="#929880">THU</text>
+    <rect x="189" y="114" width="28" height="60" rx="4" fill="#2b3217"/>
+    <rect x="232" y="34" width="46" height="152" rx="8" fill="#0a0b07" stroke="#23271a"/>
+    <text x="255" y="56" fill="#929880">FRI</text>
+    <rect x="241" y="98" width="28" height="76" rx="4" fill="#2b3217"/>
+    <rect x="284" y="34" width="46" height="152" rx="8" fill="#0a0b07" stroke="#ccff00"/>
+    <text x="307" y="56" fill="#ccff00">SAT</text>
+    <rect x="293" y="64" width="28" height="110" rx="4" fill="#ccff00"/>
+    <rect x="336" y="34" width="40" height="152" rx="8" fill="#0a0b07" stroke="#23271a"/>
+    <text x="356" y="56" fill="#929880">SUN</text>
+    <rect x="342" y="132" width="28" height="42" rx="4" fill="#2b3217"/>
+  </g>
+</svg>

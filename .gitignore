@@ -1,0 +1,4 @@
+firebase-config.json
+.env
+.env.*
+node_modules/

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CURSUS — Help &amp; Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .support-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      font: 500 13px var(--mono);
+      color: var(--lime);
+      margin: 4px 0 0;
+      min-height: 1.4em;
+    }
+
+    .status-msg.is-error {
+      color: #ff6b5e;
+    }
+
+    @media (max-width: 900px) {
+      .support-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="CURSUS home">
+        <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+        <b>CURSUS</b>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="you.html">You</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="help.html">Help</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-lime btn-sm" href="index.html#get-app">Get the app</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Support</p>
+        <h1 class="h1">Help &amp; <span>contact.</span></h1>
+        <p class="sub" style="margin-bottom:0">Answers for route tracking, data exports, account questions, and direct
+          support.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="support-layout">
+          <div>
+            <p class="kicker">FAQ</p>
+            <h2 class="h2" style="font-size:clamp(2rem,4vw,3.2rem)">Common questions.</h2>
+            <div class="faq" data-accordion="single">
+              <details open>
+                <summary>Why did my route pause mid-run?</summary>
+                <p>Most phones pause background GPS when aggressive battery saver mode is active. Set CURSUS to
+                  unrestricted battery usage in your device settings.</p>
+              </details>
+              <details>
+                <summary>How is elevation gain calculated?</summary>
+                <p>CURSUS smooths raw GPS altitude spikes and sums net positive climbs along your recorded track.</p>
+              </details>
+              <details>
+                <summary>Can I export my GPX or session data?</summary>
+                <p>Yes. Open any saved session in the app and choose Export GPX or share a summary card.</p>
+              </details>
+              <details>
+                <summary>How do I delete my account or data?</summary>
+                <p>You can request full data deletion from account settings or by writing to our support address below.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="kicker" style="margin-bottom:8px">Contact us</p>
+            <h2 style="font:800 2rem/1 var(--display);text-transform:uppercase;margin:0 0 8px">Send a message</h2>
+            <p style="color:var(--copy);font-size:0.92rem;margin:0 0 18px">Direct email: <a
+                href="mailto:cursusdev01@gmail.com"
+                style="color:var(--lime);text-decoration:underline">cursusdev01@gmail.com</a></p>
+
+            <form class="contact-form" id="helpForm" action="https://formsubmit.co/cursusdev01@gmail.com" method="POST" novalidate>
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_subject" id="hSubject" value="Cursus Support">
+              <input type="hidden" name="_replyto" id="hReplyTo" value="">
+              <input type="hidden" name="_next" id="hNext" value="">
+              <div class="field">
+                <label for="hName">Name</label>
+                <input id="hName" name="name" type="text" placeholder="Your name" required>
+                <span class="err" id="hNameErr"></span>
+              </div>
+              <div class="field">
+                <label for="hEmail">Email</label>
+                <input id="hEmail" name="email" type="email" placeholder="you@example.com" required>
+                <span class="err" id="hEmailErr"></span>
+              </div>
+              <div class="field">
+                <label for="hTopic">Topic</label>
+                <select id="hTopic" name="topic" required>
+                  <option value="tracking">GPS &amp; Activity Tracking</option>
+                  <option value="account">Account &amp; Sign In</option>
+                  <option value="privacy">Privacy &amp; Data</option>
+                  <option value="other">Other</option>
+                </select>
+                <span class="err" id="hTopicErr"></span>
+              </div>
+              <div class="field">
+                <label for="hMsg">Message</label>
+                <textarea id="hMsg" name="message" placeholder="Tell us what happened..." required></textarea>
+                <span class="err" id="hMsgErr"></span>
+              </div>
+              <button class="btn btn-lime" id="hSubmit" type="submit">Send message</button>
+              <p class="status-msg" id="hStatus" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="CURSUS home">
+            <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+            <b>CURSUS</b>
+          </a>
+          <p class="foot-tagline">Walk, run, cycle, swim. Every session, route, split, and elevation gain laid out at a
+            glance.</p>
+          <a class="btn-clean" href="index.html#get-app" style="padding:0.5rem 1.15rem">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3.8a1 1 0 0 1 1.5-.86l13.2 8.2a1 1 0 0 1 0 1.72L6.5 21.06A1 1 0 0 1 5 20.2V3.8Z"
+                fill="#000" />
+            </svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+
+        <div class="foot-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="you.html">You</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="signup.html">Sign up</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>Legal &amp; Compliance</h3>
+          <ul>
+            <li><a href="legal.html#privacy">Privacy Policy</a></li>
+            <li><a href="legal.html#terms">Terms &amp; User Media Policy</a></li>
+            <li><a href="legal.html#health">Health &amp; Fitness Disclaimer</a></li>
+            <li><a href="legal.html#cookies">Cookie Policy</a></li>
+            <li><a href="legal.html#deletion">Data Deletion Request</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>Contact &amp; Socials</h3>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="mailto:cursusdev01@gmail.com">cursusdev01@gmail.com</a></li>
+          </ul>
+          <div class="foot-social" aria-label="Social links">
+            <a href="help.html" aria-label="CURSUS on Instagram"><img src="assets/icons/social-instagram.svg" alt=""
+                width="16" height="16"></a>
+            <a href="help.html" aria-label="CURSUS on X"><img src="assets/icons/social-x.svg" alt="" width="16"
+                height="16"></a>
+            <a href="help.html" aria-label="CURSUS on YouTube"><img src="assets/icons/social-youtube.svg" alt=""
+                width="16" height="16"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <p>&copy; 2026 CURSUS. Track the course.</p>
+        <p>Built for walks, runs, rides &amp; swims.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script type="module">
+    import { saveSupportMessage } from './src/services/userSyncService.js';
+
+    const form = document.getElementById('helpForm');
+    const nameEl = document.getElementById('hName');
+    const mailEl = document.getElementById('hEmail');
+    const topicEl = document.getElementById('hTopic');
+    const msgEl = document.getElementById('hMsg');
+    const subjectEl = document.getElementById('hSubject');
+    const replyToEl = document.getElementById('hReplyTo');
+    const nextEl = document.getElementById('hNext');
+    const submitBtn = document.getElementById('hSubmit');
+    const statusEl = document.getElementById('hStatus');
+
+    // Show confirmation if redirected back after FormSubmit POST
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('sent') === '1') {
+        statusEl.className = 'status-msg';
+        statusEl.textContent = "Message sent! We'll get back to you soon.";
+        url.searchParams.delete('sent');
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // Ignore URL API restrictions
+    }
+
+    function setErr(el, errId, msg) {
+      const err = document.getElementById(errId);
+      err.textContent = msg;
+      if (msg) {
+        el.setAttribute('aria-invalid', 'true');
+      } else {
+        el.removeAttribute('aria-invalid');
+      }
+      return !msg;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = nameEl.value.trim();
+      const email = mailEl.value.trim();
+      const topicVal = topicEl.value.trim();
+      const message = msgEl.value.trim();
+
+      let ok = true;
+      ok = setErr(nameEl, 'hNameErr', name.length < 2 ? 'Enter your name.' : '') && ok;
+      ok = setErr(mailEl, 'hEmailErr', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Enter a valid email address.') && ok;
+      ok = setErr(topicEl, 'hTopicErr', topicVal ? '' : 'Select a topic.') && ok;
+      ok = setErr(msgEl, 'hMsgErr', message.length < 10 ? 'Please enter at least 10 characters.' : '') && ok;
+
+      if (!ok) {
+        statusEl.className = 'status-msg';
+        statusEl.textContent = '';
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const selectedOption = topicEl.options[topicEl.selectedIndex];
+      const topicLabel = selectedOption ? selectedOption.text : topicVal;
+
+      subjectEl.value = 'Cursus Support: ' + topicLabel;
+      replyToEl.value = email;
+      try {
+        const returnUrl = new URL(window.location.href);
+        returnUrl.searchParams.set('sent', '1');
+        nextEl.value = returnUrl.href;
+      } catch {
+        nextEl.value = '';
+      }
+
+      statusEl.className = 'status-msg';
+      statusEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      // Save backup to Firestore `support_messages` without blocking standard FormSubmit POST
+      await Promise.race([
+        saveSupportMessage({ name, email, topic: topicLabel, message }),
+        new Promise((resolve) => setTimeout(resolve, 2500))
+      ]).catch((err) => {
+        console.error('[Support] Backup error:', err);
+      });
+
+      HTMLFormElement.prototype.submit.call(form);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <rect width="420" height="260" rx="16" fill="#050603" stroke="#23271a"/>
+  <g stroke="#11140a" stroke-width="1">
+    <path d="M0 52H420M0 104H420M0 156H420M0 208H420M70 0V260M140 0V260M210 0V260M280 0V260M350 0V260"/>
+  </g>
+  <path d="M74 184C68 118 118 68 186 82S280 42 332 88 358 186 296 206 168 228 110 208 78 198 74 184Z" stroke="#2a3019" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M74 184C68 118 118 68 186 82S280 42 332 88 358 186 296 206" stroke="#ccff00" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="74" cy="184" r="7" fill="#050603" stroke="#ccff00" stroke-width="3"/>
+  <circle cx="296" cy="206" r="7" fill="#ccff00"/>
+  <rect x="18" y="18" width="138" height="40" rx="8" fill="rgba(0,0,0,0.72)" stroke="#23271a"/>
+  <text x="30" y="35" fill="#f1f4e6" font-family="monospace" font-weight="700" font-size="11">RIDGE LOOP</text>
+  <text x="30" y="49" fill="#929880" font-family="monospace" font-size="10">12.0 km · +240 m</text>
+</svg>

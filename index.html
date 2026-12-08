@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CURSUS — Track the course</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="CURSUS home">
+        <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+        <b>CURSUS</b>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="you.html">You</a>
+        <a href="#faq">FAQ</a>
+        <a href="help.html">Help</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-lime btn-sm" href="#get-app">Get the app</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-stage">
+      <div class="hero-overlay">
+        <div class="wrap">
+          <div class="hero-copy">
+            <h1>EVERY SPLIT.<span>EVERY STRIDE.</span></h1>
+            <p class="lead">Track your course with Cursus and turn every walk, run, ride, and swim into clear pace,
+              distance, elevation, and route insights at a glance.</p>
+            <div class="cta-row">
+              <a class="btn-clean" href="#get-app">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3.8a1 1 0 0 1 1.5-.86l13.2 8.2a1 1 0 0 1 0 1.72L6.5 21.06A1 1 0 0 1 5 20.2V3.8Z"
+                    fill="#000" />
+                </svg>
+                <span><small>Get it on</small><b>Google Play</b></span>
+              </a>
+            </div>
+            <p class="etym"><b>cursus</b> /ˈkur.sus/<br>Latin. A running, a course, a route.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="cursus-hero">
+        <img class="cursus-runner" src="assets/images/showcase/hideshka.png" alt="">
+        <div class="cursus-fade"></div>
+        <img class="cursus-phone" src="assets/images/showcase/hero-phone.webp" alt="Cursus app home screen">
+      </section>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Walk</span><span>Run</span><span>Cycle</span><span>Swim</span><span>Pace</span><span>Distance</span><span>Route</span><span>Elevation</span><span>Duration</span>
+        <span>Walk</span><span>Run</span><span>Cycle</span><span>Swim</span><span>Pace</span><span>Distance</span><span>Route</span><span>Elevation</span><span>Duration</span>
+      </div>
+    </div>
+
+    <div class="quote-divider" aria-hidden="true">
+      <div class="wrap">
+        <p><span>Every step</span> counts.</p>
+        <small>01 / Momentum</small>
+      </div>
+    </div>
+
+    <section class="section" id="showcase">
+      <div class="wrap showcase-section">
+        <!-- Row 1: Interactive Map (Visual Left, Text Right — directly above Share Card) -->
+        <div class="showcase-split">
+          <div class="showcase-visual">
+            <div class="console compact-console tracker-embed" id="console">
+              <iframe class="tracker-frame" id="trackerFrame" src="src/activity-tracker.html?embed=1"
+                title="CURSUS interactive activity tracker map" scrolling="no" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <p class="kicker" style="margin-bottom:0">Interactive Map</p>
+            <h2>Live telemetry on the move.</h2>
+            <p>Watch your workout come to life on an interactive map that tracks your route, pace, distance, calories,
+              and total time in real time with Cursus, giving you clear, dynamic insights into every mile of your
+              journey.</p>
+          </div>
+        </div>
+
+        <!-- Row 2: Share Card (Bike Image Left, Text Right) -->
+        <div class="showcase-split">
+          <div class="showcase-visual">
+            <img class="showcase-img" src="assets/images/showcase/sharecard.png"
+              alt="CURSUS shareable workout card with GPS route overlay" loading="lazy">
+          </div>
+          <div class="showcase-copy">
+            <p class="kicker" style="margin-bottom:0">Share Card</p>
+            <h2>Shareable workout art.</h2>
+            <p>Turn every ride and run into shareable art with Cursus. Easily overlay your custom GPS routes, distance,
+              average pace, elevation, and calories directly onto your favorite workout photos, and post your
+              achievements straight to your social media stories in just one tap to inspire friends and followers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quote-divider" aria-hidden="true">
+      <div class="wrap">
+        <p>Discipline beats <span>motivation.</span></p>
+        <small>02 / Consistency</small>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="features-stack">
+          <article class="glass-feature feature-layout-split-left">
+            <div class="glass-media">
+              <img src="assets/images/features/progress.png"
+                alt="CURSUS Progress charts across running, walking, cycling, and swimming" loading="lazy">
+            </div>
+            <div class="glass-copy">
+              <h3>Progress</h3>
+              <p>Track your fitness journey at a glance with Cursus by switching effortlessly between running, walking,
+                cycling, and swimming, while analyzing your distance, active time, and elevation gain across daily,
+                weekly, monthly, and yearly charts to keep your momentum going.</p>
+            </div>
+          </article>
+
+          <article class="glass-feature feature-layout-split-right">
+            <div class="glass-media">
+              <img src="assets/images/features/goals.png"
+                onerror="this.onerror=null;this.src='assets/images/features/goals.svg';"
+                alt="CURSUS Monthly goals and real-time progress rings" loading="lazy">
+            </div>
+            <div class="glass-copy">
+              <h3>Goals</h3>
+              <p>Stay motivated every day with Cursus by setting custom monthly targets for your steps, distance, and
+                calories, and watch your progress rings fill up in real time as you crush your fitness goals.</p>
+            </div>
+          </article>
+
+          <article class="glass-feature feature-layout-stack-top">
+            <div class="glass-media">
+              <img src="assets/images/features/schedules.png" alt="CURSUS Workout schedules and day-before reminders"
+                loading="lazy">
+            </div>
+            <div class="glass-copy">
+              <h3>Schedules</h3>
+              <p>Stay consistent with your training by scheduling upcoming workouts on any day with Cursus, and get
+                automatic reminders the day before so you are always prepared to hit your goals.</p>
+            </div>
+          </article>
+
+          <article class="glass-feature feature-layout-stack-bottom">
+            <div class="glass-media">
+              <img src="assets/images/features/achievements.png" alt="CURSUS Achievement badges and personal records"
+                loading="lazy">
+            </div>
+            <div class="glass-copy">
+              <h3>Achievements</h3>
+              <p>Celebrate every milestone and turn your hard work into rewards by unlocking exclusive achievement
+                badges in Cursus as you hit new personal records and stay consistent with your training.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="quote-divider" aria-hidden="true">
+      <div class="wrap">
+        <p>Own every <span>mile.</span></p>
+        <small>03 / Course</small>
+      </div>
+    </div>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <p class="kicker">Questions</p>
+        <h2 class="h2">Good to know.</h2>
+        <div class="faq" data-accordion="single">
+          <details open>
+            <summary>Which activities does Cursus track?</summary>
+            <p>Walking, running, cycling and swimming. Each one reports in its own units: minutes per kilometre for
+              walks and runs, speed for rides, and minutes per 100 metres for swims.</p>
+          </details>
+          <details>
+            <summary>What does Cursus record?</summary>
+            <p>Pace, distance, route, elevation, duration, and calories burned, plus splits for every session. Energy use
+              is estimated from the distance covered.</p>
+          </details>
+          <details>
+            <summary>Can I look at a route afterwards?</summary>
+            <p>Yes. An outdoor session keeps its route, elevation profile and splits, so you can review it or head out
+              on the same course again.</p>
+          </details>
+          <details>
+            <summary>Kilometres or miles?</summary>
+            <p>Cursus records in kilometres (km) only. You can view your distance and metrics after completing your
+              activity.</p>
+          </details>
+          <details>
+            <summary>How can I see my activity data?</summary>
+            <p>Go to the 'You' page and log into your account. Once signed in, you can view your activity details,
+              monthly progress, distance, steps, and calories burned.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="get-app">
+      <div class="wrap">
+        <div>
+          <h2>Your next course starts now.</h2>
+          <p>Walk it, run it, ride it, swim it. Cursus keeps the numbers.</p>
+        </div>
+        <div class="stores">
+          <a class="store" href="signup.html"><small>Get it on</small><b>Google Play</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="CURSUS home">
+            <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+            <b>CURSUS</b>
+          </a>
+          <p class="foot-tagline">Walk, run, cycle, swim. Every session, route, split, and elevation gain laid out at a
+            glance.</p>
+          <a class="btn-clean" href="#get-app" style="padding:0.5rem 1.15rem">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3.8a1 1 0 0 1 1.5-.86l13.2 8.2a1 1 0 0 1 0 1.72L6.5 21.06A1 1 0 0 1 5 20.2V3.8Z"
+                fill="#000" />
+            </svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+
+        <div class="foot-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="you.html">You</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="signup.html">Sign up</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>Legal &amp; Compliance</h3>
+          <ul>
+            <li><a href="legal.html#privacy">Privacy Policy</a></li>
+            <li><a href="legal.html#terms">Terms &amp; User Media Policy</a></li>
+            <li><a href="legal.html#health">Health &amp; Fitness Disclaimer</a></li>
+            <li><a href="legal.html#cookies">Cookie Policy</a></li>
+            <li><a href="legal.html#deletion">Data Deletion Request</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>Contact &amp; Socials</h3>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="mailto:cursusdev01@gmail.com">cursusdev01@gmail.com</a></li>
+          </ul>
+          <div class="foot-social" aria-label="Social links">
+            <a href="help.html" aria-label="CURSUS on Instagram"><img src="assets/icons/social-instagram.svg" alt=""
+                width="16" height="16"></a>
+            <a href="help.html" aria-label="CURSUS on X"><img src="assets/icons/social-x.svg" alt="" width="16"
+                height="16"></a>
+            <a href="help.html" aria-label="CURSUS on YouTube"><img src="assets/icons/social-youtube.svg" alt=""
+                width="16" height="16"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <p>&copy; 2026 CURSUS. Track the course.</p>
+        <p>Built for walks, runs, rides &amp; swims.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="guide" aria-label="Your motivation guide">
+    <div class="bubble" id="bubble" hidden><span id="quote" aria-live="polite"></span><button type="button" id="bubbleX"
+        aria-label="Close message">&times;</button></div>
+    <button type="button" class="guide-fig" id="guideBtn" aria-label="Show another motivational quote"><img
+        src="assets/images/showcase/guide-runner.webp" width="269" height="301"
+        alt="Marble statue of a runner"></button>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script type="module">
+    import { isFirebaseConfigured, onAuthStateChange } from './src/services/userSyncService.js';
+
+    document.documentElement.style.visibility = 'hidden';
+    (async () => {
+      const configured = await isFirebaseConfigured();
+      if (!configured) {
+        window.location.replace('signup.html?next=index.html');
+        return;
+      }
+      onAuthStateChange((user) => {
+        if (!user) {
+          window.location.replace('signup.html?next=index.html');
+          return;
+        }
+        document.documentElement.style.visibility = '';
+      });
+    })();
+  </script>
+  <script>
+    window.addEventListener('message', function (e) {
+      var frame = document.getElementById('trackerFrame');
+      if (
+        frame &&
+        e.source === frame.contentWindow &&
+        e.data &&
+        e.data.type === 'cursus-tracker-height' &&
+        Number.isFinite(e.data.height) &&
+        e.data.height >= 200 &&
+        e.data.height <= 900
+      ) {
+        frame.style.height = e.data.height + 'px';
+      }
+    });
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+      var Q = {
+        top: ['Welcome. Every course starts with one step.', 'Show up today. Speed comes later.'],
+        features: ['What you measure, you can improve.', 'Small gains add up.'],
+        showcase: ['Share the route. Keep the standard.', 'Watch every mile come to life.'],
+        faq: ['Questions answered. Excuses next.', 'Ready when you are.'],
+        'get-app': ['Your next course starts now. Get the app!', 'Lace up. I will see you out there.']
+      };
+      var box = document.getElementById('bubble'), text = document.getElementById('quote'), sec = 'top', n = 0, muted = false, timer;
+      function show() { clearTimeout(timer); var list = Q[sec]; text.textContent = list[n++ % list.length]; box.hidden = true; void box.offsetWidth; box.hidden = false; timer = setTimeout(hide, 6000) }
+      function hide() { box.hidden = true }
+      document.getElementById('guideBtn').addEventListener('click', function () { muted = false; show() });
+      document.getElementById('bubbleX').addEventListener('click', function () { muted = true; clearTimeout(timer); hide() });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var id = e.target.id || 'top'; if (e.isIntersecting && id !== sec) { sec = id; n = 0; if (!muted) show() } }) }, { rootMargin: '-45% 0px -45% 0px' });
+        document.querySelectorAll('.hero,#features,#showcase,#faq,#get-app').forEach(function (s) { io.observe(s) });
+      }
+      setTimeout(function () { if (!muted) show() }, 900);
+      setInterval(function () { if (!muted && box.hidden && !document.hidden) show() }, 20000);
+    })();
+  </script>
+
+</body>
+
+</html>

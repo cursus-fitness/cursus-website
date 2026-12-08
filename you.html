@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CURSUS — You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/you.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="CURSUS home">
+        <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+        <b>CURSUS</b>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="you.html">You</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="help.html">Help</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-lime btn-sm" href="index.html#get-app">Get the app</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="you-main">
+    <div class="wrap">
+      <!-- Loading Skeleton -->
+      <div class="you-skeleton" id="youSkeleton" aria-label="Loading your profile">
+        <div class="skel-box skel-profile"></div>
+        <div class="skel-circles">
+          <div class="skel-box skel-circle"></div>
+          <div class="skel-box skel-circle"></div>
+          <div class="skel-box skel-circle"></div>
+        </div>
+        <div class="skel-grid">
+          <div class="skel-box skel-card"></div>
+          <div class="skel-box skel-card"></div>
+        </div>
+      </div>
+
+      <!-- Logged-out Auth Prompt (fallback if redirect is pending) -->
+      <section class="auth-gate" id="authGate" hidden aria-label="Sign in required">
+        <p class="eyebrow" style="margin:0">CURSUS Sync</p>
+        <h1>Sign in to view <span>your course.</span></h1>
+        <p id="authGateMsg">Redirecting you to the CURSUS sign-in page...</p>
+        <div class="auth-gate-actions">
+          <a class="btn btn-lime" href="signup.html?mode=login&amp;next=you.html">Go to Sign In</a>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <div id="youDashboard" hidden>
+        <!-- 1. User Profile Header -->
+        <section class="profile-header" aria-label="User profile">
+          <div class="profile-main">
+            <div class="profile-avatar" id="profileAvatar">
+              <span class="profile-avatar-fallback" id="profileInitials">U</span>
+            </div>
+            <div class="profile-meta">
+              <p class="profile-eyebrow">Athlete Profile</p>
+              <h1 class="profile-name" id="profileName">—</h1>
+              <div class="profile-details" id="profileDetails">
+                <span><b>Age</b> <span id="profileAge">—</span></span>
+                <span><b>Email</b> <span id="profileEmail">—</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-line btn-sm" id="logoutBtn" type="button">Sign out</button>
+          </div>
+        </section>
+
+        <!-- 2. Monthly Record (3 Circle Containers) -->
+        <section class="you-section" aria-label="Monthly record">
+          <div class="you-section-head">
+            <h2>Monthly Record</h2>
+            <span id="monthlyLabel">This month</span>
+          </div>
+          <div class="monthly-circles" id="monthlyCircles"></div>
+        </section>
+
+        <!-- 3. Activities Feed -->
+        <section class="you-section" aria-label="Completed activities">
+          <div class="you-section-head">
+            <h2>Activities</h2>
+            <span>Select any session for full telemetry</span>
+          </div>
+          <div class="activities-grid" id="activitiesGrid"></div>
+        </section>
+
+        <!-- 4. Progress Section -->
+        <section class="you-section" aria-label="Progress">
+          <div class="you-section-head">
+            <h2>PROGRESS</h2>
+            <span>4 tracked disciplines</span>
+          </div>
+          <div class="progress-grid" id="progressGrid"></div>
+        </section>
+
+        <!-- 5. Your Goals Section -->
+        <section class="you-section" aria-label="Your goals">
+          <div class="you-section-head">
+            <h2>YOUR GOALS</h2>
+            <span>Monthly targets</span>
+          </div>
+          <div class="goals-grid" id="goalsGrid"></div>
+        </section>
+
+        <!-- 6. Achievements Section -->
+        <section class="you-section" aria-label="Achievements">
+          <div class="you-section-head">
+            <h2>ACHIEVEMENTS</h2>
+            <span id="badgesCount">Earned badges</span>
+          </div>
+          <div class="achievements-grid" id="achievementsGrid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Activity Stats Popup / Modal -->
+  <div class="modal-backdrop" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <p class="modal-head-meta" id="modalMeta">Run • Date</p>
+          <h3 id="modalTitle">Activity</h3>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close activity details">&times;</button>
+      </div>
+      <div class="modal-map-wrap">
+        <canvas id="modalMap" role="img" aria-label="Recorded GPS route map"></canvas>
+        <div class="modal-map-tag" id="modalLocation">GPS Route</div>
+      </div>
+      <div class="modal-metrics" id="modalMetrics"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="CURSUS home">
+            <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+            <b>CURSUS</b>
+          </a>
+          <p class="foot-tagline">Walk, run, cycle, swim. Every session, route, split, and elevation gain laid out at a
+            glance.</p>
+          <a class="btn-clean" href="index.html#get-app" style="padding:0.5rem 1.15rem">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3.8a1 1 0 0 1 1.5-.86l13.2 8.2a1 1 0 0 1 0 1.72L6.5 21.06A1 1 0 0 1 5 20.2V3.8Z"
+                fill="#000" />
+            </svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+
+        <div class="foot-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="you.html">You</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="help.html">Help</a></li>
+            <li><a href="signup.html">Sign up</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>Legal &amp; Compliance</h3>
+          <ul>
+            <li><a href="legal.html#privacy">Privacy Policy</a></li>
+            <li><a href="legal.html#terms">Terms &amp; User Media Policy</a></li>
+            <li><a href="legal.html#health">Health &amp; Fitness Disclaimer</a></li>
+            <li><a href="legal.html#cookies">Cookie Policy</a></li>
+            <li><a href="legal.html#deletion">Data Deletion Request</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>Contact &amp; Socials</h3>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="mailto:cursusdev01@gmail.com">cursusdev01@gmail.com</a></li>
+          </ul>
+          <div class="foot-social" aria-label="Social links">
+            <a href="help.html" aria-label="CURSUS on Instagram"><img src="assets/icons/social-instagram.svg" alt=""
+                width="16" height="16"></a>
+            <a href="help.html" aria-label="CURSUS on X"><img src="assets/icons/social-x.svg" alt="" width="16"
+                height="16"></a>
+            <a href="help.html" aria-label="CURSUS on YouTube"><img src="assets/icons/social-youtube.svg" alt=""
+                width="16" height="16"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <p>&copy; 2026 CURSUS. Track the course.</p>
+        <p>Built for walks, runs, rides &amp; swims.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script type="module">
+    import {
+      isFirebaseConfigured,
+      onAuthStateChange,
+      fetchUserDashboardData,
+      logoutUser
+    } from './src/services/userSyncService.js';
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const skeletonEl = document.getElementById('youSkeleton');
+    const authGateEl = document.getElementById('authGate');
+    const authGateMsgEl = document.getElementById('authGateMsg');
+    const dashboardEl = document.getElementById('youDashboard');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Never trust a userId/uid from the URL; strip any such query params immediately.
+    try {
+      const url = new URL(window.location.href);
+      let modified = false;
+      ['userId', 'uid', 'user', 'id'].forEach((param) => {
+        if (url.searchParams.has(param)) {
+          url.searchParams.delete(param);
+          modified = true;
+        }
+      });
+      if (modified) {
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // Ignore history API restrictions
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function createSvg(viewBox) {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', viewBox);
+      svg.setAttribute('aria-hidden', 'true');
+      return svg;
+    }
+
+    function getInitials(name) {
+      return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part.charAt(0).toUpperCase())
+        .join('') || 'U';
+    }
+
+    function setViewState(state) {
+      skeletonEl.hidden = state !== 'loading';
+      authGateEl.hidden = state !== 'logged_out';
+      dashboardEl.hidden = state !== 'ready';
+    }
+
+    // 1. Render Profile Header
+    function renderProfile(profile) {
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profileAge').textContent = String(profile.age);
+      document.getElementById('profileEmail').textContent = profile.email || '—';
+
+      const detailsEl = document.getElementById('profileDetails');
+      Array.from(detailsEl.querySelectorAll('[data-extra-detail="1"]')).forEach((n) => n.remove());
+      [
+        ['Country', profile.country],
+        ['Height', profile.height],
+        ['Weight', profile.weight]
+      ].forEach(([label, val]) => {
+        if (!val) return;
+        const item = document.createElement('span');
+        item.setAttribute('data-extra-detail', '1');
+        const b = document.createElement('b');
+        b.textContent = label;
+        const v = document.createElement('span');
+        v.textContent = val;
+        item.appendChild(b);
+        item.appendChild(v);
+        detailsEl.appendChild(item);
+      });
+
+      const avatarWrap = document.getElementById('profileAvatar');
+      const initialsEl = document.getElementById('profileInitials');
+      Array.from(avatarWrap.querySelectorAll('img')).forEach((img) => img.remove());
+      initialsEl.textContent = getInitials(profile.name);
+      initialsEl.hidden = false;
+
+      if (profile.avatarUrl) {
+        const img = document.createElement('img');
+        img.src = profile.avatarUrl;
+        img.alt = profile.name + ' profile photo';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => {
+          img.remove();
+          initialsEl.hidden = false;
+        });
+        initialsEl.hidden = true;
+        avatarWrap.appendChild(img);
+      }
+    }
+
+    // 2. Render Monthly Record Circles
+    function renderMonthlyRecord(record) {
+      document.getElementById('monthlyLabel').textContent = record.month;
+      const container = document.getElementById('monthlyCircles');
+      container.replaceChildren();
+      record.stats.forEach((stat) => {
+        const circle = el('div', 'record-circle');
+        circle.appendChild(el('span', 'record-circle-label', stat.label));
+        circle.appendChild(el('b', 'record-circle-value', stat.value));
+        circle.appendChild(el('span', 'record-circle-unit', stat.unit));
+        container.appendChild(circle);
+      });
+    }
+
+    // Build SVG route thumbnail fallback for full-width activity card media
+    function buildRouteThumbnail(points) {
+      const W = 320;
+      const H = 200;
+      const svg = createSvg(`0 0 ${W} ${H}`);
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+
+      const grid = document.createElementNS(SVG_NS, 'path');
+      grid.setAttribute('d', `M0 40h${W}M0 80h${W}M0 120h${W}M0 160h${W}M64 0v${H}M128 0v${H}M192 0v${H}M256 0v${H}`);
+      grid.setAttribute('stroke', '#171b10');
+      grid.setAttribute('stroke-width', '1');
+      svg.appendChild(grid);
+
+      if (points.length >= 2) {
+        const poly = document.createElementNS(SVG_NS, 'polyline');
+        const coordStr = points.map((p) => `${Math.round(p[0] * W)},${Math.round(p[1] * H)}`).join(' ');
+        poly.setAttribute('points', coordStr);
+        poly.setAttribute('fill', 'none');
+        poly.setAttribute('stroke', '#ccff00');
+        poly.setAttribute('stroke-width', '3.5');
+        poly.setAttribute('stroke-linecap', 'round');
+        poly.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(poly);
+
+        const start = document.createElementNS(SVG_NS, 'circle');
+        start.setAttribute('cx', String(Math.round(points[0][0] * W)));
+        start.setAttribute('cy', String(Math.round(points[0][1] * H)));
+        start.setAttribute('r', '4.5');
+        start.setAttribute('fill', '#f1f4e6');
+        svg.appendChild(start);
+
+        const end = document.createElementNS(SVG_NS, 'circle');
+        end.setAttribute('cx', String(Math.round(points[points.length - 1][0] * W)));
+        end.setAttribute('cy', String(Math.round(points[points.length - 1][1] * H)));
+        end.setAttribute('r', '5');
+        end.setAttribute('fill', '#ccff00');
+        svg.appendChild(end);
+      }
+      return svg;
+    }
+
+    // 3. Activities Feed + Modal
+    let lastFocusedCard = null;
+    const modal = document.getElementById('activityModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalCanvas = document.getElementById('modalMap');
+
+    function drawModalMap(activity) {
+      const wrap = modalCanvas.parentElement;
+      const rect = wrap.getBoundingClientRect();
+      const w = rect.width || 600;
+      const h = rect.height || 260;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      modalCanvas.width = Math.round(w * dpr);
+      modalCanvas.height = Math.round(h * dpr);
+      const ctx = modalCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.fillStyle = '#050603';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 28; x < w; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      for (let y = 24; y < h; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      const pts = activity.route;
+      if (!pts || pts.length < 2) {
+        ctx.fillStyle = '#929880';
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('No GPS route points recorded for this session', w / 2, h / 2);
+        return;
+      }
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(204, 255, 0, 0.28)';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const px = p[0] * w;
+        const py = p[1] * h;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = '#ccff00';
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const px = p[0] * w;
+        const py = p[1] * h;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      const s = pts[0];
+      const e = pts[pts.length - 1];
+      ctx.fillStyle = '#f1f4e6';
+      ctx.beginPath();
+      ctx.arc(s[0] * w, s[1] * h, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ccff00';
+      ctx.beginPath();
+      ctx.arc(e[0] * w, e[1] * h, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function openActivityModal(activity, triggerEl) {
+      lastFocusedCard = triggerEl;
+      document.getElementById('modalMeta').textContent = `${activity.type}${activity.date ? ' \u2022 ' + activity.date : ''}`;
+      document.getElementById('modalTitle').textContent = activity.title;
+      document.getElementById('modalLocation').textContent = activity.location;
+
+      const metricsGrid = document.getElementById('modalMetrics');
+      metricsGrid.replaceChildren();
+      [
+        { label: 'Distance', value: activity.distance },
+        { label: 'Time', value: activity.time },
+        { label: 'Pace', value: activity.pace },
+        { label: 'Elevation', value: activity.elevation },
+        { label: 'Calories', value: activity.calories }
+      ].forEach((item) => {
+        const box = el('div', 'modal-metric');
+        box.appendChild(el('span', '', item.label));
+        box.appendChild(el('b', '', item.value));
+        metricsGrid.appendChild(box);
+      });
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      drawModalMap(activity);
+      modalClose.focus();
+    }
+
+    function closeActivityModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocusedCard) lastFocusedCard.focus();
+    }
+
+    modalClose.addEventListener('click', closeActivityModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeActivityModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeActivityModal();
+    });
+
+    function renderActivities(activities) {
+      const grid = document.getElementById('activitiesGrid');
+      grid.replaceChildren();
+
+      if (!activities.length) {
+        const empty = el('div', 'empty-state');
+        empty.appendChild(el('strong', '', 'No synced activities yet'));
+        empty.appendChild(document.createTextNode('Record a walk, run, ride, or swim in the CURSUS app to see your sessions and GPS routes here.'));
+        grid.appendChild(empty);
+        return;
+      }
+
+      activities.forEach((act) => {
+        const card = el('button', 'activity-card');
+        card.type = 'button';
+
+        const thumb = el('div', 'activity-thumb');
+        if (act.image) {
+          const img = document.createElement('img');
+          img.src = act.image;
+          img.alt = act.title;
+          img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            img.remove();
+            thumb.appendChild(buildRouteThumbnail(act.route));
+          });
+          thumb.appendChild(img);
+        } else {
+          thumb.appendChild(buildRouteThumbnail(act.route));
+        }
+
+        const info = el('div', 'activity-info');
+        const top = el('div', 'activity-top');
+        top.appendChild(el('span', 'activity-type', act.type));
+        top.appendChild(el('span', 'activity-date', act.date));
+
+        const title = el('h3', 'activity-title', act.title);
+        const summary = el('div', 'activity-summary');
+        summary.appendChild(el('span', '', act.distance));
+        summary.appendChild(el('span', '', act.time));
+        summary.appendChild(el('span', '', act.calories));
+
+        info.appendChild(top);
+        info.appendChild(title);
+        info.appendChild(summary);
+
+        card.appendChild(thumb);
+        card.appendChild(info);
+        card.addEventListener('click', () => openActivityModal(act, card));
+        grid.appendChild(card);
+      });
+    }
+
+    // 4. Render Progress Section
+    function renderProgress(progressList) {
+      const grid = document.getElementById('progressGrid');
+      grid.replaceChildren();
+      progressList.forEach((item) => {
+        const card = el('article', 'progress-card');
+        const head = el('div', 'progress-card-head');
+        head.appendChild(el('h3', '', item.name));
+        const dot = el('span', 'progress-dot');
+        dot.style.background = item.color;
+        head.appendChild(dot);
+
+        const metrics = el('div', 'progress-metrics');
+        [
+          ['Distance', item.distance],
+          ['Time', item.time],
+          ['Calories', item.calories]
+        ].forEach((pair) => {
+          const row = el('div', 'progress-row');
+          row.appendChild(el('span', '', pair[0]));
+          row.appendChild(el('b', '', pair[1]));
+          metrics.appendChild(row);
+        });
+
+        card.appendChild(head);
+        card.appendChild(metrics);
+        grid.appendChild(card);
+      });
+    }
+
+    // 5. Render Your Goals (3 Colored Circular SVG Rings)
+    function renderGoals(goals) {
+      const grid = document.getElementById('goalsGrid');
+      grid.replaceChildren();
+      const radius = 56;
+      const circumference = 2 * Math.PI * radius;
+
+      goals.forEach((goal) => {
+        const pct = Math.min(100, Math.round((goal.current / goal.target) * 100));
+        const offset = circumference * (1 - pct / 100);
+
+        const card = el('article', 'goal-card');
+        const ringWrap = el('div', 'goal-ring-wrap');
+        const svg = createSvg('0 0 138 138');
+        svg.setAttribute('class', 'goal-ring-svg');
+
+        const track = document.createElementNS(SVG_NS, 'circle');
+        track.setAttribute('class', 'goal-ring-track');
+        track.setAttribute('cx', '69');
+        track.setAttribute('cy', '69');
+        track.setAttribute('r', String(radius));
+
+        const fill = document.createElementNS(SVG_NS, 'circle');
+        fill.setAttribute('class', 'goal-ring-fill');
+        fill.setAttribute('cx', '69');
+        fill.setAttribute('cy', '69');
+        fill.setAttribute('r', String(radius));
+        fill.setAttribute('stroke', goal.color);
+        fill.setAttribute('stroke-dasharray', String(circumference.toFixed(2)));
+        fill.setAttribute('stroke-dashoffset', String(offset.toFixed(2)));
+
+        svg.appendChild(track);
+        svg.appendChild(fill);
+
+        const center = el('div', 'goal-ring-center');
+        const pctEl = el('b', '', pct + '%');
+        pctEl.style.color = goal.color;
+        center.appendChild(pctEl);
+        center.appendChild(el('span', '', 'Complete'));
+
+        ringWrap.appendChild(svg);
+        ringWrap.appendChild(center);
+
+        const label = el('h3', 'goal-label', goal.label);
+        const values = el(
+          'p',
+          'goal-values',
+          `${goal.current.toLocaleString()} / ${goal.target.toLocaleString()} ${goal.unit}`
+        );
+
+        card.appendChild(ringWrap);
+        card.appendChild(label);
+        card.appendChild(values);
+        grid.appendChild(card);
+      });
+    }
+
+    // 6. Render Achievements
+    function renderAchievements(badges) {
+      document.getElementById('badgesCount').textContent = badges.length ? `${badges.length} earned` : '0 earned';
+      const grid = document.getElementById('achievementsGrid');
+      grid.replaceChildren();
+
+      if (!badges.length) {
+        const empty = el('div', 'empty-state');
+        empty.appendChild(el('strong', '', 'No badges earned yet'));
+        empty.appendChild(document.createTextNode('Complete your first workout to start unlocking milestone badges.'));
+        grid.appendChild(empty);
+        return;
+      }
+
+      badges.forEach((badge) => {
+        const card = el('article', 'badge-card');
+        const emblem = el('div', 'badge-emblem');
+        const svg = createSvg('0 0 24 24');
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', badge.icon);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '1.9');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+        emblem.appendChild(svg);
+
+        const copy = el('div', 'badge-copy');
+        copy.appendChild(el('h3', '', badge.title));
+        copy.appendChild(el('p', '', badge.desc));
+        copy.appendChild(el('span', 'badge-date', badge.date ? `Earned ${badge.date}` : 'Earned'));
+
+        card.appendChild(emblem);
+        card.appendChild(copy);
+        grid.appendChild(card);
+      });
+    }
+
+    logoutBtn.addEventListener('click', async () => {
+      await logoutUser();
+      window.location.replace('signup.html?mode=login&next=you.html');
+    });
+
+    // Boot auth + cloud sync (intercept unauthenticated access)
+    setViewState('loading');
+    (async () => {
+      const configured = await isFirebaseConfigured();
+      if (!configured) {
+        window.location.replace('signup.html?mode=login&next=you.html');
+        return;
+      }
+
+      onAuthStateChange(async (user) => {
+        if (!user) {
+          window.location.replace('signup.html?mode=login&next=you.html');
+          return;
+        }
+
+        setViewState('loading');
+        try {
+          const data = await fetchUserDashboardData(user);
+          renderProfile(data.profile);
+          renderMonthlyRecord(data.monthlyRecord);
+          renderActivities(data.activities);
+          renderProgress(data.progress);
+          renderGoals(data.goals);
+          renderAchievements(data.achievements);
+          setViewState('ready');
+        } catch {
+          authGateMsgEl.textContent = 'We could not load your synced profile right now. Please sign in again.';
+          setViewState('logged_out');
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

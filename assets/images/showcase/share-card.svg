@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <rect width="420" height="260" rx="16" fill="#0a0b07" stroke="#23271a"/>
+  <rect x="20" y="20" width="380" height="120" rx="10" fill="#050603" stroke="#1a1e10"/>
+  <path d="M48 112C88 52 146 122 196 76S292 34 366 64" stroke="#ccff00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="48" cy="112" r="6" fill="#050603" stroke="#ccff00" stroke-width="2.5"/>
+  <circle cx="366" cy="64" r="6" fill="#ccff00"/>
+  <text x="24" y="168" fill="#ccff00" font-family="monospace" font-size="11">CURSUS · LAKESIDE LOOP</text>
+  <text x="24" y="198" fill="#f1f4e6" font-family="sans-serif" font-weight="800" font-size="24">12.40 KM</text>
+  <text x="170" y="198" fill="#f1f4e6" font-family="sans-serif" font-weight="800" font-size="24">5:12 /KM</text>
+  <text x="308" y="198" fill="#f1f4e6" font-family="sans-serif" font-weight="800" font-size="24">186 M</text>
+  <text x="24" y="232" fill="#929880" font-family="monospace" font-size="11">READY TO SHARE · TRANSPARENT OR DARK CARD</text>
+</svg>

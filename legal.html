@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CURSUS — Legal &amp; Compliance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .toc {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .legal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 56rem;
+    }
+    .legal-card h2 {
+      font: 800 2rem/1 var(--display);
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      color: var(--lime);
+    }
+    .legal-card p,
+    .legal-card li {
+      color: var(--copy);
+      font-size: 0.98rem;
+    }
+    .legal-card ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="CURSUS home">
+      <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+      <b>CURSUS</b>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="you.html">You</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-lime btn-sm" href="index.html#get-app">Get the app</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Legal &amp; Compliance</p>
+      <h1 class="h1">Policies &amp; <span>disclaimers.</span></h1>
+      <p class="sub" style="margin-bottom:0">Last updated: December 2026. Plain-language terms covering your profile, GPS telemetry, uploaded media, and physical safety.</p>
+      <div class="toc" aria-label="Sections">
+        <a class="chip" href="#privacy">Privacy Policy</a>
+        <a class="chip" href="#terms">Terms &amp; User Media</a>
+        <a class="chip" href="#health">Health Disclaimer</a>
+        <a class="chip" href="#cookies">Cookie Policy</a>
+        <a class="chip" href="#deletion">Data Deletion</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap legal-stack">
+      <article class="panel legal-card" id="privacy">
+        <h2>Privacy Policy</h2>
+        <p>CURSUS (mobile app and web dashboard) collects only the information needed to record, sync, and summarize your personal fitness training:</p>
+        <ul>
+          <li><strong>Account &amp; Profile Details:</strong> Name, email address, authentication credentials (salted password hash or Google Sign-In identity), and optional athlete attributes you choose to provide (age, sex, country, height, weight, profile photo, and notification/location/battery-saver preferences).</li>
+          <li><strong>GPS &amp; Background Location Telemetry:</strong> Real-time GPS route coordinates, distance, pace, speed, elevation profiles, and timestamps recorded <em>only</em> while you are actively tracking a workout—including background location access when your screen is locked.</li>
+          <li><strong>Health Connect (Optional):</strong> If you turn on Health Data Auto-Sync in the Android app, CURSUS reads your daily step counts, active and total calories burned, distance, and exercise sessions to display your progress. You can disable this at any time in Account settings.</li>
+          <li><strong>Bluetooth Fitness Devices (Optional):</strong> Bluetooth permissions are used strictly when you choose to scan for and connect a compatible fitness band or watch.</li>
+          <li><strong>Workout Photos &amp; Share Cards:</strong> Photos you select or capture for Share Cards are processed with EXIF metadata stripped and stored only in your device/account until you delete them.</li>
+          <li><strong>Local &amp; Cloud Storage:</strong> Your mobile login session is encrypted locally, workouts are cached in an on-device database for offline reliability, and synced to your private Firebase Firestore / Storage account when online.</li>
+          <li><strong>No Selling or Ad Tracking:</strong> We never sell your personal data, never show third-party ads, and never share your workout routes unless you explicitly choose to share them.</li>
+        </ul>
+      </article>
+
+      <article class="panel legal-card" id="terms">
+        <h2>Terms of Service &amp; User-Generated Content Policy</h2>
+        <p>By using CURSUS, you agree to keep your account secure and use the platform lawfully. When creating Share Cards or uploading workout photos:</p>
+        <ul>
+          <li><strong>Content Ownership:</strong> You retain full ownership of the routes, logs, and photos you upload.</li>
+          <li><strong>Media Permissions:</strong> You grant CURSUS a limited license to process and render your selected photo with route/metric overlays solely to generate your Share Card.</li>
+          <li><strong>Upload Constraints &amp; Privacy:</strong> Accepted formats are <code>.jpg</code> and <code>.png</code> (max 5 MB). EXIF metadata (location and device info) is stripped before processing.</li>
+        </ul>
+      </article>
+
+      <article class="panel legal-card" id="health">
+        <h2>Health &amp; Fitness Disclaimer</h2>
+        <p>CURSUS is a fitness-tracking and pace-estimation tool—not a medical device or medical advice.</p>
+        <ul>
+          <li>Consult a qualified physician before beginning a new or high-intensity exercise routine.</li>
+          <li>Calorie, pace, and elevation figures are estimates and should not be used for clinical or diagnostic decisions.</li>
+          <li>Always remain aware of traffic, terrain, and weather conditions when recording outdoor sessions.</li>
+        </ul>
+      </article>
+
+      <article class="panel legal-card" id="cookies">
+        <h2>Cookie Policy</h2>
+        <p>CURSUS uses minimal, strictly necessary local storage and session state to remember your selected units (KM/MI) and keep navigation smooth. We do not use third-party advertising trackers.</p>
+      </article>
+
+      <article class="panel legal-card" id="deletion">
+        <h2>Data Deletion Request</h2>
+        <p>You may request permanent deletion of your profile, workout history, and uploaded media at any time by emailing <a href="mailto:cursusdev01@gmail.com" style="color:var(--lime);text-decoration:underline">cursusdev01@gmail.com</a> or submitting a request through the <a href="help.html" style="color:var(--lime);text-decoration:underline">Help Center</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="CURSUS home">
+          <img src="assets/icons/cursus-logo.png" alt="CURSUS logo" width="34" height="34">
+          <b>CURSUS</b>
+        </a>
+        <p class="foot-tagline">Walk, run, cycle, swim. Every session, route, split, and elevation gain laid out at a glance.</p>
+        <a class="btn-clean" href="index.html#get-app" style="padding:0.5rem 1.15rem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8a1 1 0 0 1 1.5-.86l13.2 8.2a1 1 0 0 1 0 1.72L6.5 21.06A1 1 0 0 1 5 20.2V3.8Z" fill="#000"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+
+      <div class="foot-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="you.html">You</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="help.html">Help</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Legal &amp; Compliance</h3>
+        <ul>
+          <li><a href="legal.html#privacy">Privacy Policy</a></li>
+          <li><a href="legal.html#terms">Terms &amp; User Media Policy</a></li>
+          <li><a href="legal.html#health">Health &amp; Fitness Disclaimer</a></li>
+          <li><a href="legal.html#cookies">Cookie Policy</a></li>
+          <li><a href="legal.html#deletion">Data Deletion Request</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Contact &amp; Socials</h3>
+        <ul>
+          <li><a href="help.html">Help Center</a></li>
+          <li><a href="mailto:cursusdev01@gmail.com">cursusdev01@gmail.com</a></li>
+        </ul>
+        <div class="foot-social" aria-label="Social links">
+          <a href="help.html" aria-label="CURSUS on Instagram"><img src="assets/icons/social-instagram.svg" alt="" width="16" height="16"></a>
+          <a href="help.html" aria-label="CURSUS on X"><img src="assets/icons/social-x.svg" alt="" width="16" height="16"></a>
+          <a href="help.html" aria-label="CURSUS on YouTube"><img src="assets/icons/social-youtube.svg" alt="" width="16" height="16"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 CURSUS. Track the course.</p>
+      <p>Built for walks, runs, rides &amp; swims.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
